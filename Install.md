@@ -30,34 +30,7 @@ $ sudo adduser fhuser
 $ sudo passwd fhuser
 ```
 
-## 3. Install [mongoDB](http://mongodb.org/)
-
-According to the mongoDB installation instructions for [debian](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-debian/) and [ubuntu](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/).
-
-Import the public key:
-
-```
-$ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
-```
-
-Next, for debian:
-
-```
-$ echo 'deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-```
-
-Or ubuntu:
-```
-$ echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-```
-
-Then finally for either system:
-```
-$ sudo apt-get update
-$ sudo apt-get install mongodb-org 
-```
-
-## 4. Install [PostgreSQL](http://www.postgresql.org/)
+## 3. Install [PostgreSQL](http://www.postgresql.org/)
 
 *Prior versions of formhub used [MySQL](https://www.mysql.com/), and while it is technically possible to use it instead, PostgreSQL is strongly recommended.*
 
@@ -228,8 +201,8 @@ DATABASES['default']['PASSWORD'] = 'foo' # put your password here
 Then set the required environment variables for formhub by adding these two lines to the end of the <tt>/home/fhuser/.profile</tt> file:
 
 ```
-export PYTHONPATH=$PYTHONPATH:/home/fhuser/formhub/formhub
-export DJANGO_SETTINGS_MODULE=formhub.preset.default_settings
+export PYTHONPATH=$PYTHONPATH:/home/fhuser/formhub/
+export DJANGO_SETTINGS_MODULE=formhub.settings.default_settings
 ```
 
 Apply the changes to the environment by sourcing the updated file:
@@ -248,7 +221,7 @@ $ python manage.py validate
 If everything is ok, you should see this:
 
 ```
-Your environment is:"formhub.preset.default_settings"
+Your environment is:"formhub.settings.default_settings"
 0 errors found
 ```
 
